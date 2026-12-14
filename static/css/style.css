@@ -1,0 +1,203 @@
+/* PowerRL project page. White page with a centred header, short sections, cards and takeaway boxes.
+   Colours follow the paper's figures (PowerRL red, the blue-to-orange map of Figure 1). */
+:root {
+  --bg: #ffffff;
+  --soft: #fafafa;
+  --ink: #1f2023;
+  --ink-2: #4a4a50;
+  --muted: #77777d;
+  --line: #e6e6ea;
+  --accent: #ab1727;
+  --blue: #2b4fa3;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --w: 960px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 12px; -webkit-text-size-adjust: 100%; color-scheme: light; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16.5px/1.7 var(--sans); }
+.wrap { max-width: var(--w); margin: 0 auto; padding: 0 24px; }
+a { color: var(--accent); }
+sup { font-size: 0.68em; line-height: 0; }
+
+/* ---------- header, centred */
+.hero { padding: 56px 0 26px; text-align: center; }
+/* the title is red and on one line: its size follows the width of the window so that it always fits (the title is
+   23.7 em wide in Georgia; 24.4 leaves room for a wider fallback font). On phones it wraps, see the last block */
+h1 { margin: 0 auto 24px; font: 400 37px/1.25 var(--serif); font-size: min(37px, calc((100vw - 48px) / 24.4)); color: var(--accent); white-space: nowrap; }
+h1 .nb { white-space: nowrap; }      /* "Trade-offs" is not broken at its hyphen where the title wraps (phones) */
+.authors { display: flex; flex-wrap: nowrap; justify-content: center; gap: 2px 12px; margin: 0 auto 8px; font-size: clamp(13px, 1.75vw, 18.5px); white-space: nowrap; }   /* one line */
+.authors a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-skip-ink: none; }   /* a continuous line, also under g, y and j */
+.authors a:hover, .authors a:focus-visible { color: var(--accent); }
+.affil { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 22px; margin: 0 0 20px; color: var(--ink-2); font-size: 15.5px; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 22px; }
+.btn {
+  display: inline-flex; align-items: baseline; gap: 7px; padding: 7px 18px; border-radius: 999px;
+  background: #f4f4f5; color: var(--ink); font-size: 15px; font-weight: 500; text-decoration: none; border: 1px solid var(--line);
+}
+.btn[hidden] { display: none; }      /* a button with the hidden attribute stays hidden (display above would show it) */
+.btn:hover { background: #eaeaec; }
+.btn .ico { width: 16px; height: 16px; flex: none; align-self: center; }
+.btn small { font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.btn.is-soon { color: var(--muted); pointer-events: none; }
+/* two balanced lines at desktop widths */
+.tldr { margin: 0 auto; max-width: none; font: 400 clamp(14px, 1.52vw, 15.5px)/1.6 var(--serif); color: var(--ink); text-wrap: balance; }
+.tldr b { margin-right: 6px; color: var(--accent); }
+.teaser { margin-top: 30px; }
+@media (max-width: 640px) { .teaser { max-width: 400px; } }
+
+/* ---------- sections */
+section.wrap { padding: 46px 24px 4px; }
+h2 { margin: 0 0 18px; font: 600 clamp(24px, 3.1vw, 31px)/1.25 var(--sans); letter-spacing: -0.01em; color: var(--accent); }
+h3 { margin: 40px 0 0; font: 600 22px/1.3 var(--sans); letter-spacing: -0.005em; color: var(--ink); }   /* the two groups of experiments */
+h3 + p { margin-top: 12px; }
+h4 { margin: 30px 0 10px; font: 600 18.5px/1.35 var(--sans); color: #2f3033; }
+/* the central question of the paper, centred and bold as in its introduction */
+section p.question { margin: 18px auto 20px; max-width: 34em; font: 700 18px/1.5 var(--serif); text-align: center; text-wrap: balance; hyphens: manual; }
+/* the theorem of the paper: statement in italics, its conditions (a footnote in the paper) in small type */
+.theorem { margin: 20px 0 22px; padding: 16px 24px 14px; border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 4px; background: var(--soft); }
+.theorem p { margin: 0; font: 400 16.5px/1.6 var(--serif); text-align: left; hyphens: manual; }
+.theorem p b { font-style: normal; }
+.theorem p.theorem-note { margin-top: 10px; font: 400 13.5px/1.55 var(--sans); color: var(--muted); }
+section p { margin: 0 0 14px; text-align: justify; hyphens: auto; }
+.eq { overflow-x: auto; overflow-y: hidden; padding: 2px 0; text-align: center; }
+.cap { margin: 12px auto 0; font-size: 14.5px; line-height: 1.55; color: var(--muted); text-align: center; hyphens: manual; }
+.cap b, .fig figcaption b { color: var(--ink); }
+
+/* ---------- figures */
+.fig { margin: 26px auto 0; max-width: 860px; }
+.fig img { display: block; width: 100%; height: auto; }
+.exp .fig.fig-narrow { max-width: 660px; }      /* the maze figure is 0.806 of the text width in the paper */
+/* a caption is as wide as its figure */
+.fig figcaption { margin: 12px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--muted); text-align: center; }
+
+/* ---------- takeaway box */
+.takeaway {
+  margin: 26px 0 0; padding: 18px 26px; border-left: 4px solid var(--accent); border-radius: 4px; background: var(--soft);
+  font: 400 16.5px/1.55 var(--serif); color: var(--ink);
+}
+.takeaway b { color: var(--accent); }
+
+/* ---------- interactive demo: three panels in a row, arrows on a layer above them */
+.demo { margin-top: 24px; padding: 20px 22px 16px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.demo-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 14px 30px; align-items: end; margin-bottom: 12px; }
+.ctl-label { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink-2); }
+.ctl-label output { font: 500 13px var(--mono); color: var(--ink); }
+input[type=range] { display: block; width: 100%; margin: 0; accent-color: var(--accent); }
+.at { margin: 0; min-width: 13.5em; font-size: 13px; color: var(--ink-2); text-align: left; }
+.at b { font: 500 13px var(--mono); color: var(--ink); }
+.panels { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+/* the layer of the pointer arrows covers the panels and a margin around them, above the titles and the frame of the box */
+.overlay { position: absolute; left: -44px; top: -80px; width: calc(100% + 88px); height: calc(100% + 160px); pointer-events: none; z-index: 5; }
+@media (min-width: 1140px) { .overlay { left: -80px; width: calc(100% + 160px); } }
+.panel { margin: 0; min-width: 0; }
+.panel figcaption { display: flex; flex-direction: column; align-items: center; padding: 0 8px 0 46px; }
+.panel-title { font: 600 15.5px/1.3 var(--sans); color: #2f3033; }
+.panel-sub { font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.panel canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; cursor: crosshair; }
+.panel canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.panel-read { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; margin: 2px 0 0; padding-left: 46px; font: 500 13px/1.5 var(--mono); color: var(--ink); text-align: center; }
+.panel-read i { font-family: var(--serif); }
+/* legend: one row for the arrows at the pointer, one for the background, both starting at the same column */
+.legend { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 18px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink-2); }
+.legend-name { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.legend-keys { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: center; }
+.key { display: inline-flex; align-items: center; gap: 8px; }
+.key svg { flex: none; }
+.copy:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- method: two objective cards, text beside code */
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin: 20px 0 20px; }
+.card { display: flex; flex-direction: column; padding: 16px 18px 12px; border: 1px solid var(--line); border-top: 3px solid var(--blue); border-radius: 6px; text-align: center; }
+.card h4 { margin: 0 0 6px; font-size: 18px; color: var(--blue); }
+.card-red { border-top-color: var(--accent); }
+.card-red h4 { color: var(--accent); }
+.card .eq { flex: 1; display: flex; align-items: center; justify-content: center; margin: 0; }   /* the two cards keep their formulas at the same height */
+.card-note { margin: 4px 0 0; font-size: 14px; color: var(--muted); text-align: center; }
+.code-after { margin: 16px 0 0; }      /* the note on continuous rewards under the two boxes */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: 18px; align-items: stretch; }
+/* the estimator and its code are two boxes of the same height, with matching header bars */
+.cols .code { display: flex; flex-direction: column; }
+.cols .code-head { min-height: 40px; }
+.cols pre { flex: 1; }
+.note { background: #fff; }
+.note-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 18px 20px; }
+.note-body p { text-align: left; hyphens: manual; }
+.note-body p:last-child { margin-bottom: 0; }
+.note-body .katex { white-space: nowrap; }                              /* an inline formula moves to the next line as a whole */
+.code { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--soft); }
+.code-head { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px 7px 16px; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.copy { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink-2); font: 500 12.5px var(--sans); cursor: pointer; }
+.copy:hover { color: var(--ink); border-color: var(--muted); }
+pre { margin: 0; padding: 14px 16px; overflow-x: auto; font: 12.5px/1.6 var(--mono); color: var(--ink); tab-size: 4; }
+/* code windows (the estimator in code and the BibTeX entry): dark slate with light text, as the BibTeX box of the MaxRL page */
+.code:not(.note) { background: #374151; border-color: #4b5563; }
+.code:not(.note) .code-head { border-bottom-color: #4b5563; color: #e5e7eb; }
+.code:not(.note) pre { color: #e5e7eb; }
+.code:not(.note) .copy { background: transparent; border-color: #6b7280; color: #e5e7eb; }
+.code:not(.note) .copy:hover { border-color: #d1d5db; color: #fff; }
+.code:not(.note) .copy:focus-visible { outline-color: #e5e7eb; }
+/* the estimator in code: an editor window with a title bar and coloured tokens, as the code window of the MaxRL page.
+   The lines of PowerRL's own advantage are marked in green (class hl) */
+.code.win { background: #2b2b2b; border-color: #1c1c1c; }
+.code.win .code-head { justify-content: flex-start; gap: 14px; padding-left: 14px; background: #1e1e1e; border-bottom-color: #161616; }
+.code.win .file { font: 500 12.5px var(--mono); color: #a3a3a3; }
+.code.win .copy { margin-left: auto; border-color: #5a5a5a; color: #d4d4d4; }
+.dots { display: inline-flex; gap: 7px; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f56; }
+.dots i:nth-child(2) { background: #ffbd2e; }
+.dots i:nth-child(3) { background: #27c93f; }
+.code.win pre { padding-top: 16px; padding-bottom: 16px; color: #e4e4e4; }
+.tk-k { color: #d19ae6; }      /* keywords */
+.tk-f { color: #f5a05a; }      /* the function name */
+.tk-n { color: #f5a05a; }      /* numbers */
+.tk-s { color: #8fd3a3; }      /* the docstring */
+.tk-c { color: #a0a0a0; }      /* comments */
+.code.win code { display: inline-block; min-width: 100%; }     /* a marked line stays marked over its full length when the window scrolls sideways */
+.hl { display: inline-block; box-sizing: content-box; width: 100%; margin: 0 -16px; padding: 0 16px; background: rgba(63, 185, 80, 0.2); box-shadow: inset 3px 0 0 #3fb950; }
+
+/* ---------- experiments: one card per task */
+.exp { margin-top: 22px; padding: 22px 26px 26px; border: 1px solid var(--line); border-radius: 8px; }
+.exp h4 { margin-top: 0; }
+.exp p { margin-bottom: 0; }
+.exp .fig { margin-top: 20px; max-width: 820px; }
+
+.foot { margin-top: 56px; padding-top: 20px; padding-bottom: 44px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); text-align: center; }
+.foot p { margin: 0; }
+
+/* ---------- narrow screens */
+@media (max-width: 820px) {
+  body { font-size: 16px; }
+  .hero { padding-top: 38px; }
+  section p { text-align: left; }
+  .cols, .pair { grid-template-columns: minmax(0, 1fr); }
+  .demo { padding: 16px 12px; }
+  .demo-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 20px; }
+  .at { grid-column: 1 / -1; }
+  .panels { gap: 4px; }
+  .overlay { left: -30px; width: calc(100% + 60px); }
+  .panel-title { font-size: 14px; }
+  .panel-sub { font-size: 11.5px; }
+  .panel-read { font-size: 12px; gap: 0 8px; }
+  .exp { padding: 18px 16px 20px; }
+  .takeaway { padding: 14px 18px; }
+}
+/* phones: a row of three would be too small to read or touch, so the panels stack */
+@media (max-width: 560px) {
+  .legend { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .legend-keys { margin-bottom: 6px; }
+  .tldr { font-size: 16px; text-wrap: wrap; }
+  .wrap, section.wrap { padding-left: 16px; padding-right: 16px; }
+  section.wrap { padding-top: 38px; }
+  h1 { font-size: 24px; white-space: normal; text-wrap: balance; }      /* phones: the title wraps into two lines, and the authors wrap */
+  .authors { flex-wrap: wrap; font-size: 17px; }
+  .demo-top { grid-template-columns: minmax(0, 1fr); }
+  .panels { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .overlay { left: -12px; width: calc(100% + 24px); }
+  .panel-title { font-size: 15.5px; }
+  .panel-sub, .panel-read { font-size: 13px; }
+  .legend { font-size: 13px; gap: 6px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
