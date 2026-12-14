@@ -162,7 +162,7 @@
     <div class="card card-red">
       <h4>PowerRL (\(r&lt;1\))</h4>
       <p class="eq">\[ \begin{aligned}
-        J_r&=\mathbb{E}_{x\sim\rho}\Big[\sum_{i=1}^{m}\lambda_i\,u_r\big(p_i(x)\big)\Big]\\[6pt]
+        J_r&=\mathbb{E}_{x\sim\rho}\Big[\sum_{i=1}^{m}\lambda_i\,\frac{p_i(x)^{r}-1}{r}\Big]\\[6pt]
         \nabla_\theta J_r&=\mathbb{E}_{x\sim\rho}\Big[\sum_{i=1}^{m}\lambda_i\,p_i(x)^{r-1}\,\nabla_\theta p_i(x)\Big]
         \end{aligned} \]</p>
       <p class="card-note">The factor \(p_i^{r-1}\) increases as objective \(i\) becomes less often satisfied</p>
