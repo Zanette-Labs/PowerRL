@@ -71,10 +71,11 @@
   <p>We trace this difficulty to a fundamental limitation of the linear reward objective. It assigns the same value to a
     given improvement in accuracy whether accuracy is high or low, and therefore provides no additional incentive to
     improve an objective as it falls behind.</p>
-  <p>To compare methods, we express each update through a utility \(\sum_i\lambda_i h(p_i)\) of the success rates
-    \(p_i\). With two objectives, the sign of the <em>preference</em> \(g_-=\lambda_1h'(p_1)-\lambda_2h'(p_2)\) says
-    which objective an update favors. Where it is zero the objectives are in <em>balance</em>, and a balance is
-    <em>stable</em> if the preference opposes deviations from it.</p>
+  <p>Consider the gradient of a method with respect to the success rates \((p_1,p_2)\) of two objectives. Projecting it
+    onto the difference direction \((1,-1)\) reveals the <em>preference</em> of the update between the objectives. Where
+    the projection is zero the objectives are in <em>balance</em>, and a balance is <em>stable</em> if the preference
+    opposes deviations from it. The preference of GRPO is the same at all success rates, while GDPO also favors an
+    objective that is already nearly solved, which can reinforce an existing imbalance.</p>
 
   <div class="demo" id="demo-root">
     <div class="demo-top">
@@ -91,22 +92,19 @@
 
     <div class="panels">
       <figure class="panel" data-method="rloo">
-        <figcaption><span class="panel-title">RLOO / GRPO</span><span class="panel-sub">\(h'(p)=1\)</span></figcaption>
+        <figcaption><span class="panel-title">RLOO / GRPO</span></figcaption>
         <canvas width="300" height="300" tabindex="0" role="img"
                 aria-label="Preference component of RLOO and GRPO over the two success rates. Move the pointer or use the arrow keys to read the gradient at a point."></canvas>
-        <p class="panel-read"></p>
       </figure>
       <figure class="panel" data-method="gdpo">
-        <figcaption><span class="panel-title">GDPO</span><span class="panel-sub">\(h'(p)=1/\sqrt{p(1-p)}\)</span></figcaption>
+        <figcaption><span class="panel-title">GDPO</span></figcaption>
         <canvas width="300" height="300" tabindex="0" role="img"
                 aria-label="Preference component of GDPO over the two success rates. Move the pointer or use the arrow keys to read the gradient at a point."></canvas>
-        <p class="panel-read"></p>
       </figure>
       <figure class="panel" data-method="power">
-        <figcaption><span class="panel-title">PowerRL (r = 0.5)</span><span class="panel-sub">\(h'(p)=p^{\,r-1}\)</span></figcaption>
+        <figcaption><span class="panel-title">PowerRL (r = 0.5)</span></figcaption>
         <canvas width="300" height="300" tabindex="0" role="img"
                 aria-label="Preference component of PowerRL over the two success rates. Move the pointer or use the arrow keys to read the gradient at a point."></canvas>
-        <p class="panel-read"></p>
       </figure>
       <canvas class="overlay" aria-hidden="true"></canvas>
     </div>
@@ -120,7 +118,7 @@
       </div>
       <span class="legend-name">At the pointer</span>
       <div class="legend-keys">
-        <span class="key"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><path d="M2 6H21" fill="none" stroke="#1a1a1a" stroke-width="2.8"/><path d="M28 6L20 1.8V10.2Z" fill="#1a1a1a"/></svg><span>Gradient \(\nabla_pU\), at a fixed length</span></span>
+        <span class="key"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><path d="M2 6H21" fill="none" stroke="#1a1a1a" stroke-width="2.8"/><path d="M28 6L20 1.8V10.2Z" fill="#1a1a1a"/></svg>Gradient, at a fixed length</span>
         <span class="key"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><path d="M2 6H21" fill="none" stroke="#6b6a66" stroke-width="2.4"/><path d="M28 6L20 1.8V10.2Z" fill="#6b6a66"/></svg>Joint component</span>
         <span class="key"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><path d="M2 6H11" stroke="#2a6fbb" stroke-width="2.4"/><path d="M15 6H22" stroke="#b8472a" stroke-width="2.4"/><path d="M28 6L20 1.8V10.2Z" fill="#b8472a"/></svg>Preference component</span>
       </div>
@@ -130,15 +128,13 @@
     mark balances. Under PowerRL the arrows point back toward the balance from both sides. Move the pointer over a
     panel to see the gradient at that pair of success rates.</p>
 
-  <div class="takeaway"><b>Existing updates do not restore a balance between the objectives.</b> The preference of RLOO
-    and GRPO does not adapt as the success rates change, and the balances of GDPO are unstable once
-    \(p_1+p_2&gt;1\).</div>
+  <div class="takeaway"><b>Existing updates do not reliably restore a balance between the objectives.</b></div>
 </section>
 
 <section class="wrap" id="method">
   <h2>PowerRL</h2>
-  <p>This suggests a simple remedy: make an objective increasingly worth improving as its success rate falls. We ask
-    for two things. The balance should resist deviations, and the weights should preserve their relative meaning when
+  <p>This suggests a simple remedy: make an objective increasingly worth improving as its success rate falls. We apply the same
+    utility to each success rate before taking the weighted sum, and ask for two things. The balance should resist deviations, and the weights should preserve their relative meaning when
     attainable performance improves. These requirements uniquely lead to the <b>power utilities</b>
     \(u_r(p)=(p^r-1)/r\), with \(u_0(p)=\log p\).</p>
 
@@ -169,7 +165,7 @@
     </div>
   </div>
 
-  <p>For two objectives, equating their marginal values gives the balance</p>
+  <p>For two objectives, the preference is zero at the balance</p>
   <p class="eq">\[ \frac{p_1}{p_2}=\Big(\frac{\lambda_1}{\lambda_2}\Big)^{1/(1-r)}. \]</p>
   <p>Below this ratio, the preference favors objective 1; above it, it favors objective 2. The weights therefore
     specify a ratio of success rates, and training is pulled back toward it.</p>

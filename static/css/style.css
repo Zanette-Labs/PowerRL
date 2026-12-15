@@ -95,11 +95,8 @@ input[type=range] { display: block; width: 100%; margin: 0; accent-color: var(--
 .panel { margin: 0; min-width: 0; }
 .panel figcaption { display: flex; flex-direction: column; align-items: center; padding: 0 8px 0 46px; }
 .panel-title { font: 600 15.5px/1.3 var(--sans); color: #2f3033; }
-.panel-sub { font-size: 13px; line-height: 1.5; color: var(--ink-2); }
 .panel canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; cursor: crosshair; }
 .panel canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-.panel-read { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; margin: 2px 0 0; padding-left: 46px; font: 500 13px/1.5 var(--mono); color: var(--ink); text-align: center; }
-.panel-read i { font-family: var(--serif); }
 /* legend: one row for the arrows at the pointer, one for the background, both starting at the same column */
 .legend { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 18px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink-2); }
 .legend-name { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
@@ -179,8 +176,6 @@ pre { margin: 0; padding: 14px 16px; overflow-x: auto; font: 12.5px/1.6 var(--mo
   .panels { gap: 4px; }
   .overlay { left: -30px; width: calc(100% + 60px); }
   .panel-title { font-size: 14px; }
-  .panel-sub { font-size: 11.5px; }
-  .panel-read { font-size: 12px; gap: 0 8px; }
   .exp { padding: 18px 16px 20px; }
   .takeaway { padding: 14px 18px; }
 }
@@ -197,7 +192,6 @@ pre { margin: 0; padding: 14px 16px; overflow-x: auto; font: 12.5px/1.6 var(--mo
   .panels { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .overlay { left: -12px; width: calc(100% + 24px); }
   .panel-title { font-size: 15.5px; }
-  .panel-sub, .panel-read { font-size: 13px; }
   .legend { font-size: 13px; gap: 6px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

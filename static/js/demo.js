@@ -44,7 +44,7 @@
 
   // ---------------------------------------------------------------- state shared by the three panels
   var S = { lam: 0.5, r: 0.5, p1: 0.18, p2: 0.8 };
-  var SQ2 = Math.SQRT2, MINUS = '−';
+  var SQ2 = Math.SQRT2;
   var C_TOTAL = '#1a1a1a', C_JOINT = '#6b6a66';                           // gradient, joint component (as in the paper's Figure 2)
   var TO_P1 = '#2a6fbb', TO_P2 = '#b8472a';                                // the preference component favors objective 1, objective 2
   var TINT_P1 = [221, 232, 245], TINT_P2 = [244, 225, 216], TINT_ZERO = [240, 239, 236];   // #dde8f5, #f4e1d8, #f0efec
@@ -62,12 +62,6 @@
   // ---------------------------------------------------------------- arrows of the preference component (as in Figure 3)
   var LEN = 0.115, REF = 0.35;                         // an arrow of size REF of the preference component is LEN of the axis long
   function fieldSize(v) { return Math.min(1.5, Math.max(0.45, Math.sqrt(Math.abs(v) / REF))); }
-
-  function fmt(v, signed) {
-    var a = Math.abs(v), s = a >= 100 ? a.toFixed(0) : a >= 10 ? a.toFixed(1) : a.toFixed(2);
-    if (Number(s) === 0) return s;
-    return (v < 0 ? MINUS : signed ? '+' : '') + s;
-  }
 
   function arrow(ctx, x0, y0, x1, y1, width, color, halo) {
     var dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy);
@@ -111,7 +105,7 @@
     this.method = fig.dataset.method;
     this.canvas = fig.querySelector('canvas'); this.ctx = this.canvas.getContext('2d');
     this.heat = document.createElement('canvas'); this.heat.width = N; this.heat.height = N;
-    this.read = fig.querySelector('.panel-read'); this.title = fig.querySelector('.panel-title');
+    this.title = fig.querySelector('.panel-title');
     this.css = 300; this.box = { x: 0, y: 0, w: 1, h: 1 };
     this.heatKey = '';
   }
@@ -186,9 +180,6 @@
     ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText('p₁', b.x + b.w / 2, this.css - 1);
     ctx.save(); ctx.translate(8, b.y + b.h / 2); ctx.rotate(-Math.PI / 2); ctx.textBaseline = 'middle'; ctx.fillText('p₂', 0, 0); ctx.restore();
 
-    // numbers under the panel
-    var gp = grad(this.method, S.p1, S.p2);
-    this.read.innerHTML = '<span><i>g</i><sub>+</sub> = ' + fmt(gp.joint) + '</span><span><i>g</i><sub>' + MINUS + '</sub> = ' + fmt(gp.pref, true) + '</span>';
     if (this.method === 'power') this.title.textContent = 'PowerRL (r = ' + S.r.toFixed(2).replace(/0$/, '') + ')';
   };
 
