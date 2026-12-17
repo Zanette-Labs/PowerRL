@@ -81,19 +81,31 @@
     [0, 0.5, 1].forEach(function (t) { var s = Math.round(100 * t) + (t === 1 ? '%' : ''); c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText(s, me.X(t), b.y + b.s + 5); c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText(s, b.x - 5, me.Y(t)); });
     c.font = '600 12.5px -apple-system, "Segoe UI", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'bottom'; c.fillStyle = BLUE; c.fillText('Correctness (p₁)', b.x + b.s / 2, b.y + b.s + 38);
     c.save(); c.translate(8, b.y + b.s / 2); c.rotate(-Math.PI / 2); c.textBaseline = 'middle'; c.fillStyle = RED; c.fillText('Brevity (p₂)', 0, 0); c.restore();
-    // the model, with the direction in which the method pushes
-    var p = S.p, X = this.X(p[0]), Y = this.Y(p[1]), v2 = pref(this.m, p[0], p[1]);
-    if (Math.abs(v2) > 0.012) { var L = 30 * Math.min(1, 0.6 + Math.abs(v2)), e = Math.sign(v2) * L / Math.SQRT2; arrow(c, X, Y, X + e, Y + e, 3.4, v2 > 0 ? BLUE : RED, true); }
-    c.beginPath(); c.arc(X, Y, 6, 0, 7); c.fillStyle = '#1a1a1a'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#fff'; c.stroke();
-    this.speak(v2);
+    this.speak(pref(this.m, S.p[0], S.p[1]));
   };
+  // the model and the arrow of its push are drawn on one transparent canvas above the three panels (class overlay), so that the
+  // white margin of a panel does not cut the arrow when the model is close to an edge
+  var top = document.createElement('canvas'), tctx = top.getContext('2d');
+  top.className = 'overlay'; top.setAttribute('aria-hidden', 'true'); root.querySelector('.panels').appendChild(top);
+  function layoutTop() {
+    var q = top.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    top.width = Math.round(q.width * d); top.height = Math.round(q.height * d); tctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function drawTop() {
+    var o = top.getBoundingClientRect(); tctx.clearRect(0, 0, o.width, o.height);
+    panels.forEach(function (p) {
+      var q = p.cv.getBoundingClientRect(), X = q.left - o.left + p.X(S.p[0]), Y = q.top - o.top + p.Y(S.p[1]), v = pref(p.m, S.p[0], S.p[1]);
+      if (Math.abs(v) > 0.012) { var L = 30 * Math.min(1, 0.6 + Math.abs(v)), e = Math.sign(v) * L / Math.SQRT2; arrow(tctx, X, Y, X + e, Y + e, 3.4, v > 0 ? BLUE : RED, true); }
+      tctx.beginPath(); tctx.arc(X, Y, 6, 0, 7); tctx.fillStyle = '#1a1a1a'; tctx.fill(); tctx.lineWidth = 2; tctx.strokeStyle = '#fff'; tctx.stroke();
+    });
+  }
   Panel.prototype.speak = function (v) {
     var k = v > 0 ? 0 : 1, gap = S.p[k] - S.p[1 - k];
     this.say.innerHTML = Math.abs(v) <= 0.012 ? '<b>No push either way</b>' :
       '<b class="' + (k ? 'to-b' : 'to-c') + '">Pushes toward ' + NAMES[k] + '</b>' + (Math.abs(gap) < 0.03 ? '' : gap > 0 ? ',<br>already ahead' : ',<br>which is behind');
   };
   var panels = Array.prototype.map.call(root.querySelectorAll('.panel'), function (f) { return new Panel(f); });
-  var drawAll = function () { panels.forEach(function (p) { p.draw(); }); };
+  var drawAll = function () { panels.forEach(function (p) { p.draw(); }); drawTop(); };
   var chips = root.querySelectorAll('[data-scenario]');
   function mark(k) { chips.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.scenario === k)); }); }
   chips.forEach(function (b) { b.addEventListener('click', function () { S.p = SCEN[b.dataset.scenario].slice(); mark(b.dataset.scenario); drawAll(); }); });
@@ -108,7 +120,7 @@
       ev.preventDefault(); S.p = [clamp(S.p[0] + 0.02 * d[0]), clamp(S.p[1] + 0.02 * d[1])]; mark(''); drawAll();
     });
   });
-  function layout() { panels.forEach(function (p) { p.layout(); }); drawAll(); }
+  function layout() { panels.forEach(function (p) { p.layout(); }); layoutTop(); drawAll(); }
   if (window.ResizeObserver) new ResizeObserver(layout).observe(root); window.addEventListener('resize', layout);
   labels(); layout(); mark('short');
 })();
