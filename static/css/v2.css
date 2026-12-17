@@ -14,4 +14,13 @@ section .ask { text-align: left; }
 .verdict { min-height: 3em; margin: 4px 0 0; padding: 0 6px 0 34px; font-size: 14.5px; line-height: 1.5; text-align: center; hyphens: manual; } section .verdict { text-align: center; }
 .to-c { color: #235f9f; } .to-b { color: #a23d22; }
 
-@media (max-width: 560px) { #pref-demo .verdict { min-height: 0; } }
+@media (max-width: 640px) { .teaser { max-width: 520px; } }
+/* phones: the three panels stay in one row; the canvases switch to a compact drawing (v2.js, Panel.layout) */
+@media (max-width: 560px) {
+  .demo { padding: 14px 8px 12px; }
+  .weights, .bar { padding: 0 6px; }
+  .chip { padding: 6px 11px; font-size: 13.5px; }
+  .panels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  #pref-demo .panel figcaption { padding: 0 0 0 14px; } #pref-demo .panel-title { font-size: 13.5px; white-space: nowrap; }
+  .verdict { min-height: 4.2em; padding: 0 0 0 10px; font-size: 12.5px; line-height: 1.4; }
+}
