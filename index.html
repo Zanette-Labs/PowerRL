@@ -8,15 +8,17 @@
   <meta property="og:title" content="Learning Controllable Trade-offs in Language Models">
   <meta property="og:description" content="With only a change to the advantage computation, PowerRL enables one model to learn multiple controllable trade-offs in a single training run.">
   <meta property="og:type" content="website">
+  <meta name="robots" content="noindex">
   <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="static/css/v2.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
-  <script defer src="static/js/demo.js"></script>
+  <script defer src="static/js/v2.js"></script>
 </head>
 <body>
 
-<!-- The text of this page is taken from the paper (abstract and Sections 1 to 4), with citations and cross-references removed. The TL;DR line is from the abstract. The takeaway boxes are written for this page from the results that the paper reports. -->
+<!-- Second version of the project page, for review (2026-12-17): the order and the text follow Andrea Zanette's comments. index.html is the published page. -->
 
 <header class="hero">
   <div class="wrap">
@@ -32,22 +34,21 @@
     </p>
     <p class="affil"><span><sup>1</sup>Carnegie Mellon University</span> <span><sup>2</sup>Tufa Labs</span></p>
 
-    <!-- The Code button is hidden until the code repository is public (2026-12-14): remove its hidden attribute to show it again -->
     <nav class="links" aria-label="Paper resources">
-      <a class="btn" href="https://arxiv.org/abs/2612.17821"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg>arXiv</a>
-      <a class="btn" href="https://github.com/xuecheng02/PowerRL" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Code</a>
-      <a class="btn" href="#bibtex"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.5 18v-5.2C3.5 8.9 5.7 6.5 9.6 6v2.4C7.7 8.9 6.8 10 6.7 11.9h2.9V18H3.5zm10.9 0v-5.2c0-3.9 2.2-6.3 6.1-6.8v2.4c-1.9.5-2.8 1.6-2.9 3.5h2.9V18h-6.1z"/></svg>BibTeX</a>
+      <a class="btn" href="https://arxiv.org/abs/2612.17821"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#b31b1b" d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463z"/><path fill="#9a9ca3" d="M18.1833 1.8421a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zM10.5276 14.1244l1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg>arXiv</a>
+      <a class="btn" href="https://github.com/xuecheng02/PowerRL"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#181717" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Code</a>
+      <a class="btn" href="#bibtex"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#2b4fa3" d="M3.5 18v-5.2C3.5 8.9 5.7 6.5 9.6 6v2.4C7.7 8.9 6.8 10 6.7 11.9h2.9V18H3.5zm10.9 0v-5.2c0-3.9 2.2-6.3 6.1-6.8v2.4c-1.9.5-2.8 1.6-2.9 3.5h2.9V18h-6.1z"/></svg>BibTeX</a>
     </nav>
 
-    <p class="tldr"><b>TL;DR</b> With only a change to the advantage computation, PowerRL enables one model to learn
-      multiple controllable trade-offs in a single training run. Across reasoning effort control, code debugging, and
-      agentic search, it achieves better trade-offs than both GDPO and methods designed for each task.</p>
+    <p class="tldr"><b>TL;DR</b> PowerRL trains one model to offer a range of trade-offs, such as between accuracy
+      and reasoning length, in a single training run. It outperforms specialized methods in Pareto hypervolume across all
+      seven benchmarks, and requires only a change to the advantage computation of existing RL algorithms.</p>
 
     <figure class="fig teaser">
       <picture>
-        <source media="(max-width: 640px)" srcset="static/img/teaser_narrow.png" width="851" height="3123">
-        <img src="static/img/teaser.png" width="2301" height="955"
-             alt="Three panels, one per task, each drawn so that the upper right corner is better. Reasoning effort on AIME 2025, accuracy against mean output tokens with fewer tokens to the right: the PowerRL curve lies on or above the ORBIT curve, the single point of L1-Max lies below it, and GDPO sits at zero tokens and zero accuracy. Code debugging on PDB-Wild, pass rate against edit precision: every PowerRL point lies above and to the right of the PreciseCoder and GDPO points. Search agent on MuSiQue, exact match against mean searches per question with fewer searches to the right: the PowerRL curve lies above the AnySearch points and spans from about four searches to none, GDPO stays at zero searches, and Search-R1 is a single point near four searches.">
+        <source media="(max-width: 640px)" srcset="static/img/v2/teaser_narrow.png" width="1041" height="4219">
+        <img src="static/img/v2/teaser.png" width="2306" height="1084"
+             alt="Three panels, one per task, each drawn so that the upper right corner is better. Reasoning effort on AIME 2025, accuracy against mean output tokens with fewer tokens to the right: the PowerRL curve lies on or above the ORBIT curve, the single point of L1-Max lies below it, and GDPO sits at zero tokens and zero accuracy. Code debugging on PDB-Wild, pass rate against edit precision: every PowerRL point lies above and to the right of the PreciseCoder and GDPO points. Search agent on MuSiQue, exact match against mean searches per question with fewer searches to the right: the PowerRL curve lies above the AnySearch points and spans from about four searches to none, GDPO stays at zero searches, and Search-R1 is a single point near four searches. An arrow under each panel names the two ends of its trade-off: think longer or answer faster, fix more bugs or edit less, search more or search less.">
       </picture>
       <figcaption><b>PowerRL&rsquo;s frontier Pareto-dominates the method designed for each task.</b></figcaption>
     </figure>
@@ -58,85 +59,66 @@
 
 <section class="wrap" id="problem">
   <h2>The Problem</h2>
-  <p>A language model should accommodate different user preferences. For example, a reasoning model should trade off
-    accuracy and inference cost according to how much a user is willing to spend on a problem. The standard approach is
-    to train with reinforcement learning using a weighted sum of rewards, one for each objective. In practice, however,
-    we find that these weights do not reliably control the resulting trade-off. The model may collapse to short but
-    mostly incorrect answers, or continue reasoning at length despite penalties on cost.</p>
-  <p class="question">How can we train a single model to offer controllable trade-offs among competing objectives?</p>
+  <p class="ask">Why is this difficult?</p>
+  <p>The standard way to control such trade-offs is to train with a weighted sum of rewards, one for each objective. In practice, the weights
+    do not reliably control the result. The model may collapse to short but mostly incorrect answers, or continue
+    reasoning at length despite penalties on cost.</p>
 </section>
 
 <section class="wrap" id="balance">
   <h2>Understanding Objective Balance</h2>
-  <p>We trace this difficulty to a fundamental limitation of the linear reward objective. It assigns the same value to a
-    given improvement in accuracy whether accuracy is high or low, and therefore provides no additional incentive to
-    improve an objective as it falls behind.</p>
-  <p>Consider the gradient of a method with respect to the success rates \((p_1,p_2)\) of two objectives. Projecting it
-    onto the difference direction \((1,-1)\) reveals the <em>preference</em> of the update between the objectives. Where
-    the projection is zero the objectives are in <em>balance</em>, and a balance is <em>stable</em> if the preference
-    opposes deviations from it. The preference of GRPO is the same at all success rates, while GDPO also favors an
-    objective that is already nearly solved, which can reinforce an existing imbalance.</p>
+  <p class="ask">Which objective should training prioritize?</p>
+  <p>Suppose we want answers that are both correct and short, and care equally about the two. After some training, the
+    model gives short answers 90% of the time, but correct answers only 30% of the time. Training should now work on correctness. However, RLOO and GRPO value both objectives the same, and GDPO even favors brevity, which is already ahead. We want the weights to specify
+    a balance between the objectives, and training should push the policy toward this balance.</p>
+  <p>The panels below show where each method pushes the policy in this example. Change the weights or where the model
+    stands to see other cases.</p>
 
-  <div class="demo" id="demo-root">
-    <div class="demo-top">
-      <div class="ctl">
-        <label class="ctl-label" for="lam"><span>Weights</span> <output id="lam-out"></output></label>
-        <input type="range" id="lam" min="0.1" max="0.9" step="0.05" value="0.5" aria-label="Weight of objective 1">
-      </div>
-      <div class="ctl">
-        <label class="ctl-label" for="rexp"><span>Exponent of PowerRL</span> <output id="r-out"></output></label>
-        <input type="range" id="rexp" min="0" max="0.95" step="0.05" value="0.5" aria-label="Exponent r of PowerRL">
-      </div>
-      <p class="at" aria-live="polite">Pointer at <b id="ro-p"></b></p>
+  <div class="demo" id="pref-demo">
+    <div class="ctl weights">
+      <label class="ctl-label" for="w-brev"><span>Weights</span> <output id="w-out"></output></label>
+      <input type="range" id="w-brev" min="0.1" max="0.9" step="0.05" value="0.5">
     </div>
-
+    <div class="bar">
+      <span class="ctl-label">Where the model stands</span>
+      <div class="chips" role="group" aria-label="Where the model stands">
+        <button type="button" class="chip" data-scenario="short" aria-pressed="true">Mostly short</button>
+        <button type="button" class="chip" data-scenario="correct" aria-pressed="false">Mostly correct</button>
+        <button type="button" class="chip" data-scenario="equal" aria-pressed="false">Equal</button>
+      </div>
+    </div>
     <div class="panels">
       <figure class="panel" data-method="rloo">
         <figcaption><span class="panel-title">RLOO / GRPO</span></figcaption>
-        <canvas width="300" height="300" tabindex="0" role="img"
-                aria-label="Preference component of RLOO and GRPO over the two success rates. Move the pointer or use the arrow keys to read the gradient at a point."></canvas>
+        <canvas width="300" height="300" tabindex="0" role="img" aria-label="Correctness across and brevity up, coloured by the objective that RLOO / GRPO pushes toward. Click to move the model, or use the arrow keys."></canvas>
+        <p class="verdict" aria-live="polite"></p>
       </figure>
       <figure class="panel" data-method="gdpo">
         <figcaption><span class="panel-title">GDPO</span></figcaption>
-        <canvas width="300" height="300" tabindex="0" role="img"
-                aria-label="Preference component of GDPO over the two success rates. Move the pointer or use the arrow keys to read the gradient at a point."></canvas>
+        <canvas width="300" height="300" tabindex="0" role="img" aria-label="Correctness across and brevity up, coloured by the objective that GDPO pushes toward. Click to move the model, or use the arrow keys."></canvas>
+        <p class="verdict" aria-live="polite"></p>
       </figure>
       <figure class="panel" data-method="power">
-        <figcaption><span class="panel-title">PowerRL (r = 0.5)</span></figcaption>
-        <canvas width="300" height="300" tabindex="0" role="img"
-                aria-label="Preference component of PowerRL over the two success rates. Move the pointer or use the arrow keys to read the gradient at a point."></canvas>
+        <figcaption><span class="panel-title">PowerRL</span></figcaption>
+        <canvas width="300" height="300" tabindex="0" role="img" aria-label="Correctness across and brevity up, coloured by the objective that PowerRL pushes toward. Click to move the model, or use the arrow keys."></canvas>
+        <p class="verdict" aria-live="polite"></p>
       </figure>
-      <canvas class="overlay" aria-hidden="true"></canvas>
-    </div>
-
-    <div class="legend">
-      <span class="legend-name">Preference component</span>
-      <div class="legend-keys">
-        <span class="key"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><path d="M2 6H21" fill="none" stroke="#2a6fbb" stroke-width="2.4"/><path d="M28 6L20 1.8V10.2Z" fill="#2a6fbb"/></svg>Toward objective 1</span>
-        <span class="key"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><path d="M2 6H21" fill="none" stroke="#b8472a" stroke-width="2.4"/><path d="M28 6L20 1.8V10.2Z" fill="#b8472a"/></svg>Toward objective 2</span>
-        <span class="key"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><path d="M1 6H29" fill="none" stroke="#1a1a1a" stroke-width="2"/></svg>Zero, the balance</span>
-      </div>
-      <span class="legend-name">At the pointer</span>
-      <div class="legend-keys">
-        <span class="key"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><path d="M2 6H21" fill="none" stroke="#1a1a1a" stroke-width="2.8"/><path d="M28 6L20 1.8V10.2Z" fill="#1a1a1a"/></svg>Gradient, at a fixed length</span>
-        <span class="key"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><path d="M2 6H21" fill="none" stroke="#6b6a66" stroke-width="2.4"/><path d="M28 6L20 1.8V10.2Z" fill="#6b6a66"/></svg>Joint component</span>
-        <span class="key"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><path d="M2 6H11" stroke="#2a6fbb" stroke-width="2.4"/><path d="M15 6H22" stroke="#b8472a" stroke-width="2.4"/><path d="M28 6L20 1.8V10.2Z" fill="#b8472a"/></svg>Preference component</span>
-      </div>
     </div>
   </div>
-  <p class="cap"><b>Preference of each method.</b> Arrows indicate which objective an update favors, and black curves
-    mark balances. Under PowerRL the arrows point back toward the balance from both sides. Move the pointer over a
-    panel to see the gradient at that pair of success rates.</p>
+  <p class="cap">Blue areas push toward correctness and red areas toward brevity. On the black lines the two are in
+    balance.</p>
 
-  <div class="takeaway"><b>Existing updates do not reliably restore a balance between the objectives.</b></div>
+  <div class="takeaway"><b>Make an objective increasingly worth improving as it falls behind.</b> This is the idea behind
+    PowerRL.</div>
 </section>
 
 <section class="wrap" id="method">
   <h2>PowerRL</h2>
-  <p>This suggests a simple remedy: make an objective increasingly worth improving as its success rate falls. We apply the same
-    utility to each success rate before taking the weighted sum, and ask for two things. The balance should resist deviations, and the weights should preserve their relative meaning when
-    attainable performance improves. These requirements uniquely lead to the <b>power utilities</b>
-    \(u_r(p)=(p^r-1)/r\), with \(u_0(p)=\log p\).</p>
+  <p class="ask">How much more should an objective be worth?</p>
+  <p>We apply the same utility to each success rate \(p_i\) before taking the weighted sum, and ask for two things. The
+    balance should resist deviations, and the weights should preserve their relative meaning when attainable performance
+    improves. These requirements uniquely lead to the <b>power utilities</b> \(u_r(p)=(p^r-1)/r\), with
+    \(u_0(p)=\log p\).</p>
 
   <div class="theorem">
     <p><b>Theorem 1 (Characterization of power utilities).</b> <em>Power utilities with \(r&lt;1\) are the only utilities
@@ -165,13 +147,120 @@
     </div>
   </div>
 
-  <p>For two objectives, the preference is zero at the balance</p>
+  <p>For two objectives, the weights therefore specify a ratio of success rates,</p>
   <p class="eq">\[ \frac{p_1}{p_2}=\Big(\frac{\lambda_1}{\lambda_2}\Big)^{1/(1-r)}. \]</p>
-  <p>Below this ratio, the preference favors objective 1; above it, it favors objective 2. The weights therefore
-    specify a ratio of success rates, and training is pulled back toward it.</p>
+  <p>Below this ratio training favors objective 1, and above it objective 2. We use \(r=0.5\) in the experiments and in the
+    panels above.</p>
+</section>
 
-  <h4>Estimator and Training Algorithm</h4>
-  <p>PowerRL can be implemented by changing only the advantage computation of existing RL algorithms.</p>
+<section class="wrap" id="controlled">
+  <h2>Controlled Experiments</h2>
+  <p class="ask">Does the theory predict what happens?</p>
+
+  <article class="exp">
+    <h4>Controlling Unavoidable Conflicts</h4>
+    <p>We train a small transformer to navigate mazes with two goals, A and B, and a separate binary reward for reaching
+      each. The agent has enough moves to reach either goal, but too few to visit both in one episode.</p>
+    <figure class="fig fig-narrow">
+      <img src="static/img/maze_exclusive.png" width="1860" height="926" loading="lazy"
+           alt="Left: a maze with a start square and two goals, A and B, with the path to each. Right: one row per weighting of the two goals, on an axis from all successful episodes reaching A on the left to all reaching B on the right. The three PowerRL points lie on the dashed reference curve, while the RLOO, GDPO and GRPO points sit at one end of each row.">
+      <figcaption><b>Controlling an unavoidable conflict.</b> Visiting both goals takes 32 moves in the example maze, and
+        the agent has only 26. Each row is one weighting \((\lambda_A,\lambda_B)\), and markers show how the successful episodes
+        split between the goals, from all reaching A on the left to all reaching B on the right. The dashed curve gives the
+        reference share of A, \(\lambda_A^2/(\lambda_A^2+\lambda_B^2)\), at \(r=0.5\).</figcaption>
+    </figure>
+    <div class="takeaway"><b>With PowerRL the weights select the trade-off.</b> Across all three weightings, its final
+      success rate on each goal is within three percentage points of the predicted allocation. RLOO, GDPO and GRPO
+      instead choose one goal almost exclusively.</div>
+  </article>
+
+  <article class="exp">
+    <h4>Reliably Learning Both Objectives</h4>
+    <p>On GSM8K, an answer can be both correct and short. We train Qwen3-0.6B-Base with binary rewards for a correct
+      final answer and for a response of at most 120 tokens, with five seeds per method, and measure <em>joint
+      success</em>, the fraction of test responses satisfying both rewards.</p>
+    <figure class="fig">
+      <img src="static/img/gsm8k_reliability.png" width="2297" height="897" loading="lazy"
+           alt="Left: training curves of correctness and brevity at equal weights for PowerRL, RLOO, GDPO and GRPO. Each panel shows the five seeds as thin lines and their mean as a thick line. The five PowerRL seeds overlap and reach high correctness and brevity; the RLOO and GDPO seeds reach brevity, but their correctness jumps up at different steps and one seed of each stays low; GRPO stays short with low correctness. Right: final joint success at five brevity weights; PowerRL stays near 0.65 at every weight with small error bars, RLOO and GDPO are lower with large error bars, and GRPO stays near 0.15.">
+      <figcaption><b>Reliably learning both objectives.</b> The left panels show correctness and brevity at equal
+        weights. Thin lines show the five seeds and thick lines their mean. The
+        right panel shows final joint success at each brevity weight. Markers and bars show the mean and one standard
+        deviation across seeds.</figcaption>
+    </figure>
+    <div class="takeaway"><b>PowerRL repeatedly learns to give answers that are both correct and short.</b> At equal
+      weights its joint success averages 66% across five seeds with a standard deviation of one percentage point. RLOO
+      and GDPO average 52% and 51%, each with a standard deviation of 22 points, and GRPO achieves only 15%.</div>
+  </article>
+</section>
+
+<section class="wrap" id="applications">
+  <h2>Applications</h2>
+  <p class="ask">Does it work in practice?</p>
+  <p>In each application, we train one policy across five preferences in a single RL stage. We compare with GDPO, a
+    general-purpose method for multi-objective RL, and with a method designed for that task. PowerRL achieves the
+    largest Pareto hypervolume on all seven benchmarks.</p>
+
+  <article class="exp">
+    <h4>Reasoning Effort Control</h4>
+    <p>Following ORBIT, we train DeepSeek-R1-Distill-Qwen-1.5B on DAPO-Math-17k with rewards for a correct final answer
+      and for a shorter response. ORBIT trains four reasoning modes in separate RL stages and fuses them into one model
+      with multi-teacher on-policy distillation (MOPD).</p>
+    <figure class="fig">
+      <img src="static/img/v2/effort.png" width="2364" height="1123" loading="lazy"
+           alt="Three panels of accuracy against mean output tokens on AIME 2024, AIME 2025 and MMLU-Pro, with fewer tokens to the right, so that the upper right is better. The PowerRL curve lies on or above the ORBIT curve and above the single points of other efficient-reasoning methods.">
+      <figcaption><b>Reasoning effort control.</b> Accuracy versus mean output tokens, with fewer tokens to the right, on AIME
+        2024, AIME 2025, and MMLU-Pro. Each PowerRL
+        point is one preference level of the same policy. Methods marked with \(*\) start from the stronger
+        DeepScaleR-1.5B, and all others start from DeepSeek-R1-Distill-Qwen-1.5B.</figcaption>
+    </figure>
+    <div class="takeaway"><b>A single PowerRL training stage improves on the MOPD pipeline.</b> On AIME 2025 at the
+      middle weight, PowerRL reaches 29.0% accuracy with 3,300 tokens per response, versus 26.0% with 4,900 for
+      ORBIT&rsquo;s Mid mode. Under the same training recipe, GDPO collapses to nearly empty responses.</div>
+  </article>
+
+  <article class="exp">
+    <h4>Precise Code Debugging</h4>
+    <p>A patch can pass every test and still change lines that the bug fix did not require. We train Qwen3.5-9B on
+      single-line bugs from the Precise Debugging Benchmark with rewards for passing all tests and for <em>edit
+      precision</em>, the fraction of edited lines judged necessary. PreciseCoder is designed for this task and uses an
+      edit F1 reward.</p>
+    <figure class="fig">
+      <img src="static/img/v2/pdb.png" width="2224" height="1098" loading="lazy"
+           alt="Two panels of pass rate against edit precision, on held-out PDB-Single bugs and on PDB-Wild, where the upper right is better. On PDB-Wild every PowerRL point lies above and to the right of the GDPO and PreciseCoder points.">
+      <figcaption><b>Precise code debugging.</b> Pass rate versus edit precision on held-out PDB-Single bugs (left) and
+        PDB-Wild (right). Each point corresponds to one preference level.</figcaption>
+    </figure>
+    <div class="takeaway"><b>PowerRL Pareto-dominates both baselines on PDB-Wild.</b> Trained only on single-line bugs,
+      it passes 29.3% of the PDB-Wild tasks with 39.9% edit precision even at its lowest precision weight, and both
+      values exceed those of every GDPO and PreciseCoder setting. Raising the weight brings edit precision to
+      44.8%.</div>
+  </article>
+
+  <article class="exp">
+    <h4>Cost-Aware Search Agent</h4>
+    <p>We train Qwen3.5-4B to answer questions from HotpotQA and MuSiQue with access to a retriever, rewarding
+      exact-match accuracy and answering with fewer searches. AnySearch uses explicit search budgets and two training
+      stages, and Search-R1 is trained on exact match alone.</p>
+    <figure class="fig">
+      <img src="static/img/v2/search.png" width="2224" height="1104" loading="lazy"
+           alt="Two panels of exact match against mean searches per question on HotpotQA and MuSiQue, with fewer searches to the right, so that the upper right is better. The PowerRL curve spans from near zero to about four searches with rising exact match, GDPO sits at zero searches, AnySearch clusters below two searches, and Search-R1 is a single point near four.">
+      <figcaption><b>Cost-aware search.</b> Exact-match accuracy versus mean searches per question, with fewer
+        searches to the right, on HotpotQA and MuSiQue. PowerRL and GDPO vary the cost weight, AnySearch varies the search budget, and Search-R1 uses a single
+        accuracy objective.</figcaption>
+    </figure>
+    <div class="takeaway"><b>PowerRL controls search usage over a much wider range, with a better frontier.</b> Changing
+      only the cost weight moves the same agent from 0.09 to 3.60 searches per question on HotpotQA, while AnySearch
+      stays between 0.89 and 1.37 across its eight budgets. On both benchmarks every AnySearch setting lies below
+      PowerRL&rsquo;s frontier, and GDPO learns to stop searching at every preference level.</div>
+  </article>
+</section>
+
+<section class="wrap" id="implementation">
+  <h2>Implementation</h2>
+  <p class="ask">How can I use it?</p>
+  <p>Replace the advantage computation of an existing RL algorithm with the function below. State the preference level in
+    the prompt and use the same weights in the advantage. One model then learns all levels, and the user selects one at
+    inference.</p>
   <div class="cols">
     <div class="code note">
       <div class="code-head"><span>The advantage of PowerRL</span></div>
@@ -223,112 +312,6 @@
     <span class="tk-k">return</span> A</code></pre>
     </div>
   </div>
-  <p class="code-after">The balance moves continuously as the weights change, so we train one policy across several
-    preference levels, each stated in the prompt. At inference, the user selects a level in the prompt.</p>
-</section>
-
-<section class="wrap" id="experiments">
-  <h2>Experiments</h2>
-  <p>We first test two requirements for learning with multiple objectives. When objectives conflict, the weights should
-    select the trade-off; when both objectives are attainable, training should reliably learn both. We examine these
-    cases in maze navigation and GSM8K, then apply the same algorithm to reasoning effort control, code debugging, and
-    agentic search with continuous rewards. We use \(r=0.5\) in the main comparisons.</p>
-
-  <h3>Controlled Experiments</h3>
-
-  <article class="exp">
-    <h4>Controlling Unavoidable Conflicts</h4>
-    <p>We train a small transformer to navigate mazes with two goals, A and B, and a separate binary reward for reaching
-      each. The agent has enough moves to reach either goal, but too few to visit both in one episode.</p>
-    <figure class="fig fig-narrow">
-      <img src="static/img/maze_exclusive.png" width="1860" height="926" loading="lazy"
-           alt="Left: a maze with a start square and two goals, A and B, with the path to each. Right: one row per weighting of the two goals, on an axis from all successful episodes reaching A on the left to all reaching B on the right. The three PowerRL points lie on the dashed reference curve, while the RLOO, GDPO and GRPO points sit at one end of each row.">
-      <figcaption><b>Controlling an unavoidable conflict.</b> Visiting both goals takes 32 moves in the example maze, and
-        the agent has only 26. Each row is one weighting \((\lambda_A,\lambda_B)\), and markers show how the successful episodes
-        split between the goals, from all reaching A on the left to all reaching B on the right. The dashed curve gives the
-        reference share of A, \(\lambda_A^2/(\lambda_A^2+\lambda_B^2)\), at \(r=0.5\).</figcaption>
-    </figure>
-    <div class="takeaway"><b>With PowerRL the weights select the trade-off.</b> Across all three weightings, its final
-      success rate on each goal is within three percentage points of the predicted allocation. RLOO, GDPO and GRPO
-      instead choose one goal almost exclusively.</div>
-  </article>
-
-  <article class="exp">
-    <h4>Reliably Learning Both Objectives</h4>
-    <p>On GSM8K, an answer can be both correct and short. We train Qwen3-0.6B-Base with binary rewards for a correct
-      final answer and for a response of at most 120 tokens, with five seeds per method, and measure <em>joint
-      success</em>, the fraction of test responses satisfying both rewards.</p>
-    <figure class="fig">
-      <img src="static/img/gsm8k_reliability.png" width="2297" height="897" loading="lazy"
-           alt="Left: training curves of correctness and brevity at equal weights for PowerRL, RLOO, GDPO and GRPO. Each panel shows the five seeds as thin lines and their mean as a thick line. The five PowerRL seeds overlap and reach high correctness and brevity; the RLOO and GDPO seeds reach brevity, but their correctness jumps up at different steps and one seed of each stays low; GRPO stays short with low correctness. Right: final joint success at five brevity weights; PowerRL stays near 0.65 at every weight with small error bars, RLOO and GDPO are lower with large error bars, and GRPO stays near 0.15.">
-      <figcaption><b>Reliably learning both objectives.</b> The left panels show correctness and brevity at equal
-        weights. Thin lines show the five seeds and thick lines their mean. The
-        right panel shows final joint success at each brevity weight. Markers and bars show the mean and one standard
-        deviation across seeds.</figcaption>
-    </figure>
-    <div class="takeaway"><b>PowerRL repeatedly learns to give answers that are both correct and short.</b> At equal
-      weights its joint success averages 66% across five seeds with a standard deviation of one percentage point. RLOO
-      and GDPO average 52% and 51%, each with a standard deviation of 22 points, and GRPO achieves only 15%.</div>
-  </article>
-
-  <h3>Applications</h3>
-  <p>In each application, we train one policy across five preferences in a single RL stage. We compare with GDPO, a
-    general-purpose method for multi-objective RL, and with a method designed for that task. PowerRL achieves the
-    largest Pareto hypervolume on all seven benchmarks.</p>
-
-  <article class="exp">
-    <h4>Reasoning Effort Control</h4>
-    <p>Following ORBIT, we train DeepSeek-R1-Distill-Qwen-1.5B on DAPO-Math-17k with rewards for a correct final answer
-      and for a shorter response. ORBIT trains four reasoning modes in separate RL stages and fuses them into one model
-      with multi-teacher on-policy distillation (MOPD).</p>
-    <figure class="fig">
-      <img src="static/img/effort_orbit_paper.png" width="2343" height="1123" loading="lazy"
-           alt="Three panels of accuracy against mean output tokens on AIME 2024, AIME 2025 and MMLU-Pro, where the upper left is better. The PowerRL curve lies on or above the ORBIT curve and above the single points of other efficient-reasoning methods.">
-      <figcaption><b>Reasoning effort control.</b> Accuracy versus mean output tokens on AIME 2024, AIME 2025, and
-        MMLU-Pro. Each PowerRL
-        point is one preference level of the same policy. Methods marked with \(*\) start from the stronger
-        DeepScaleR-1.5B, and all others start from DeepSeek-R1-Distill-Qwen-1.5B.</figcaption>
-    </figure>
-    <div class="takeaway"><b>A single PowerRL training stage improves on the MOPD pipeline.</b> On AIME 2025 at the
-      middle weight, PowerRL reaches 29.0% accuracy with 3,300 tokens per response, versus 26.0% with 4,900 for
-      ORBIT&rsquo;s Mid mode. Under the same training recipe, GDPO collapses to nearly empty responses.</div>
-  </article>
-
-  <article class="exp">
-    <h4>Precise Code Debugging</h4>
-    <p>A patch can pass every test and still change lines that the bug fix did not require. We train Qwen3.5-9B on
-      single-line bugs from the Precise Debugging Benchmark with rewards for passing all tests and for <em>edit
-      precision</em>, the fraction of edited lines judged necessary. PreciseCoder is designed for this task and uses an
-      edit F1 reward.</p>
-    <figure class="fig">
-      <img src="static/img/pdb_precision_fronts.png" width="2231" height="1103" loading="lazy"
-           alt="Two panels of edit precision against pass rate, on held-out PDB-Single bugs and on PDB-Wild, where the upper right is better. On PDB-Wild every PowerRL point lies above and to the right of the GDPO and PreciseCoder points.">
-      <figcaption><b>Precise code debugging.</b> Edit precision versus pass rate on held-out PDB-Single bugs (left) and
-        PDB-Wild (right). Each point corresponds to one preference level.</figcaption>
-    </figure>
-    <div class="takeaway"><b>PowerRL Pareto-dominates both baselines on PDB-Wild.</b> Trained only on single-line bugs,
-      it passes 29.3% of the PDB-Wild tasks with 39.9% edit precision even at its lowest precision weight, and both
-      values exceed those of every GDPO and PreciseCoder setting. Raising the weight brings edit precision to
-      44.8%.</div>
-  </article>
-
-  <article class="exp">
-    <h4>Cost-Aware Search Agent</h4>
-    <p>We train Qwen3.5-4B to answer questions from HotpotQA and MuSiQue with access to a retriever, rewarding
-      exact-match accuracy and answering with fewer searches. AnySearch uses explicit search budgets and two training
-      stages, and Search-R1 is trained on exact match alone.</p>
-    <figure class="fig">
-      <img src="static/img/search_fronts.png" width="2231" height="1109" loading="lazy"
-           alt="Two panels of exact match against mean searches per question on HotpotQA and MuSiQue, where the upper left is better. The PowerRL curve spans from near zero to about four searches with rising exact match, GDPO sits at zero searches, AnySearch clusters below two searches, and Search-R1 is a single point near four.">
-      <figcaption><b>Cost-aware search.</b> Exact-match accuracy versus mean searches per question on HotpotQA and
-        MuSiQue. PowerRL and GDPO vary the cost weight, AnySearch varies the search budget, and Search-R1 uses a single
-        accuracy objective.</figcaption>
-    </figure>
-    <div class="takeaway"><b>PowerRL controls search usage over a much wider range, with a better frontier.</b> Changing
-      only the cost weight moves the same agent from 0.09 to 3.60 searches per question on HotpotQA, while AnySearch
-      stays between 0.89 and 1.37 across its eight budgets. On both benchmarks every AnySearch setting lies below
-      PowerRL&rsquo;s frontier, and GDPO learns to stop searching at every preference level.</div>
-  </article>
 </section>
 
 <section class="wrap" id="bibtex">
